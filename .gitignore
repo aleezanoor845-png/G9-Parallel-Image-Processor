@@ -1,0 +1,14 @@
+build/
+*.o
+*.d
+*.img
+*.sym
+*.asm
+fs.img
+xv6.img
+*.pro.user
+moc_*
+ui_*
+__pycache__/
+*.pyc
+.env
