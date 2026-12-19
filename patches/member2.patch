@@ -1,0 +1,173 @@
+--- a/Makefile
++++ b/Makefile
+@@ -132,6 +132,7 @@
+ 	$U/_grind\
+ 	$U/_wc\
+ 	$U/_zombie\
++	$U/_schedcounttest\
+ 
+ fs.img: mkfs/mkfs README $(UPROGS)
+ 	mkfs/mkfs fs.img README $(UPROGS)
+--- a/kernel/defs.h
++++ b/kernel/defs.h
+@@ -185,3 +185,6 @@
+ 
+ // number of elements in fixed-size array
+ #define NELEM(x) (sizeof(x)/sizeof((x)[0]))
++
++// G9 statistics
++uint64 getschedcount(void);
+--- a/kernel/proc.c
++++ b/kernel/proc.c
+@@ -15,6 +15,20 @@
+ int nextpid = 1;
+ struct spinlock pid_lock;
+ 
++// G9: global statistics since boot.
++static struct spinlock schedcount_lock;
++static uint64 sched_count;
++
++uint64
++getschedcount(void)
++{
++  uint64 value;
++  acquire(&schedcount_lock);
++  value = sched_count;
++  release(&schedcount_lock);
++  return value;
++}
++
+ extern void forkret(void);
+ static void freeproc(struct proc *p);
+ 
+@@ -49,6 +63,7 @@
+   struct proc *p;
+   
+   initlock(&pid_lock, "nextpid");
++  initlock(&schedcount_lock, "schedcount");
+   initlock(&wait_lock, "wait_lock");
+   for(p = proc; p < &proc[NPROC]; p++) {
+       initlock(&p->lock, "proc");
+@@ -312,6 +327,7 @@
+   release(&wait_lock);
+ 
+   acquire(&np->lock);
++
+   np->state = RUNNABLE;
+   release(&np->lock);
+ 
+@@ -452,6 +468,12 @@
+         // to release its lock and then reacquire it
+         // before jumping back to us.
+         p->state = RUNNING;
++
++        // Count each scheduler dispatch.
++        acquire(&schedcount_lock);
++        sched_count++;
++        release(&schedcount_lock);
++
+         c->proc = p;
+         swtch(&c->context, &p->context);
+ 
+--- a/kernel/syscall.c
++++ b/kernel/syscall.c
+@@ -104,6 +104,7 @@
+ extern uint64 sys_wait(void);
+ extern uint64 sys_write(void);
+ extern uint64 sys_uptime(void);
++extern uint64 sys_getschedcount(void);
+ 
+ static uint64 (*syscalls[])(void) = {
+ [SYS_fork]    sys_fork,
+@@ -127,6 +128,7 @@
+ [SYS_link]    sys_link,
+ [SYS_mkdir]   sys_mkdir,
+ [SYS_close]   sys_close,
++[SYS_getschedcount]   sys_getschedcount,
+ };
+ 
+ void
+@@ -137,6 +139,7 @@
+ 
+   num = p->trapframe->a7;
+   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
++
+     p->trapframe->a0 = syscalls[num]();
+   } else {
+     printf("%d %s: unknown sys call %d\n",
+--- a/kernel/syscall.h
++++ b/kernel/syscall.h
+@@ -20,3 +20,6 @@
+ #define SYS_link   19
+ #define SYS_mkdir  20
+ #define SYS_close  21
++
++// G9 custom system calls
++#define SYS_getschedcount   23
+--- a/kernel/sysproc.c
++++ b/kernel/sysproc.c
+@@ -95,3 +95,12 @@
+   release(&tickslock);
+   return xticks;
+ }
++
++// G9 custom system call handlers.
++
++uint64
++sys_getschedcount(void)
++{
++  return getschedcount();
++}
++
+--- a/user/user.h
++++ b/user/user.h
+@@ -40,3 +40,6 @@
+ int atoi(const char*);
+ int memcmp(const void *, const void *, uint);
+ void *memcpy(void *, const void *, uint);
++
++// G9 custom system calls
++unsigned long getschedcount(void);
+--- a/user/usys.pl
++++ b/user/usys.pl
+@@ -36,3 +36,5 @@
+ entry("sbrk");
+ entry("sleep");
+ entry("uptime");
++
++entry("getschedcount");
+--- /dev/null
++++ b/user/schedcounttest.c
+@@ -0,0 +1,32 @@
++#include "kernel/types.h"
++#include "kernel/stat.h"
++#include "user/user.h"
++
++int
++main(void)
++{
++  uint64 before = getschedcount();
++
++  for(int i = 0; i < 10; i++){
++    if(sleep(1) < 0){
++      printf("FAIL: sleep failed\n");
++      exit(1);
++    }
++  }
++
++  uint64 after = getschedcount();
++  uint64 difference = after - before;
++
++  printf("Ayesha Khan - Scheduler Counter Test\n");
++  printf("Before: %l\n", before);
++  printf("After: %l\n", after);
++  printf("Difference: %l\n", difference);
++
++  if(difference >= 10){
++    printf("PASS: getschedcount\n");
++    exit(0);
++  }
++
++  printf("FAIL: getschedcount\n");
++  exit(1);
++}
