@@ -40,3 +40,9 @@ void free(void*);
 int atoi(const char*);
 int memcmp(const void *, const void *, uint);
 void *memcpy(void *, const void *, uint);
+
+
+// G9 custom system calls
+unsigned long getforkcount(void);
+unsigned long getschedcount(void);
+unsigned long getsyscallcount(void);

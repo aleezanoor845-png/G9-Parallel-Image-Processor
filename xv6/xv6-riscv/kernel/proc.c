@@ -15,6 +15,33 @@ struct proc *initproc;
 int nextpid = 1;
 struct spinlock pid_lock;
 
+// G9: global statistics since boot.
+static struct spinlock forkcount_lock;
+static struct spinlock schedcount_lock;
+static uint64 fork_count;
+static uint64 sched_count;
+
+uint64
+getforkcount(void)
+{
+  uint64 value;
+  acquire(&forkcount_lock);
+  value = fork_count;
+  release(&forkcount_lock);
+  return value;
+}
+
+uint64
+getschedcount(void)
+{
+  uint64 value;
+  acquire(&schedcount_lock);
+  value = sched_count;
+  release(&schedcount_lock);
+  return value;
+}
+
+
 extern void forkret(void);
 static void freeproc(struct proc *p);
 
@@ -49,6 +76,9 @@ procinit(void)
   struct proc *p;
   
   initlock(&pid_lock, "nextpid");
+  initlock(&forkcount_lock, "forkcount");
+  initlock(&schedcount_lock, "schedcount");
+  syscallcountinit();
   initlock(&wait_lock, "wait_lock");
   for(p = proc; p < &proc[NPROC]; p++) {
       initlock(&p->lock, "proc");
@@ -312,6 +342,12 @@ fork(void)
   release(&wait_lock);
 
   acquire(&np->lock);
+
+  // Count only successful forks.
+  acquire(&forkcount_lock);
+  fork_count++;
+  release(&forkcount_lock);
+
   np->state = RUNNABLE;
   release(&np->lock);
 
@@ -452,6 +488,12 @@ scheduler(void)
         // to release its lock and then reacquire it
         // before jumping back to us.
         p->state = RUNNING;
+
+        // Count each scheduler dispatch.
+        acquire(&schedcount_lock);
+        sched_count++;
+        release(&schedcount_lock);
+
         c->proc = p;
         swtch(&c->context, &p->context);
 

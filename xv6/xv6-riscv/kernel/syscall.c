@@ -7,6 +7,26 @@
 #include "syscall.h"
 #include "defs.h"
 
+static struct spinlock syscallcount_lock;
+static uint64 syscall_count;
+
+void
+syscallcountinit(void)
+{
+  initlock(&syscallcount_lock, "syscallcount");
+}
+
+uint64
+getsyscallcount(void)
+{
+  uint64 value;
+  acquire(&syscallcount_lock);
+  value = syscall_count;
+  release(&syscallcount_lock);
+  return value;
+}
+
+
 // Fetch the uint64 at addr from the current process.
 int
 fetchaddr(uint64 addr, uint64 *ip)
@@ -104,6 +124,9 @@ extern uint64 sys_unlink(void);
 extern uint64 sys_wait(void);
 extern uint64 sys_write(void);
 extern uint64 sys_uptime(void);
+extern uint64 sys_getforkcount(void);
+extern uint64 sys_getschedcount(void);
+extern uint64 sys_getsyscallcount(void);
 
 static uint64 (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
@@ -127,6 +150,9 @@ static uint64 (*syscalls[])(void) = {
 [SYS_link]    sys_link,
 [SYS_mkdir]   sys_mkdir,
 [SYS_close]   sys_close,
+[SYS_getforkcount]    sys_getforkcount,
+[SYS_getschedcount]   sys_getschedcount,
+[SYS_getsyscallcount] sys_getsyscallcount,
 };
 
 void
@@ -137,6 +163,11 @@ syscall(void)
 
   num = p->trapframe->a7;
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
+    // Count valid system call dispatches.
+    acquire(&syscallcount_lock);
+    syscall_count++;
+    release(&syscallcount_lock);
+
     p->trapframe->a0 = syscalls[num]();
   } else {
     printf("%d %s: unknown sys call %d\n",

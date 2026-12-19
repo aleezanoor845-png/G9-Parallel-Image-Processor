@@ -185,3 +185,10 @@ void            virtio_disk_intr(void);
 
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x)/sizeof((x)[0]))
+
+
+// G9 statistics
+uint64 getforkcount(void);
+uint64 getschedcount(void);
+uint64 getsyscallcount(void);
+void syscallcountinit(void);

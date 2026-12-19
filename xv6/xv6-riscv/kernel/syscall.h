@@ -20,3 +20,8 @@
 #define SYS_link   19
 #define SYS_mkdir  20
 #define SYS_close  21
+
+// G9 custom system calls
+#define SYS_getforkcount    22
+#define SYS_getschedcount   23
+#define SYS_getsyscallcount 24

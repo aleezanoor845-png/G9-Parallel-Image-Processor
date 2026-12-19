@@ -95,3 +95,24 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+
+// G9 custom system call handlers.
+
+uint64
+sys_getforkcount(void)
+{
+  return getforkcount();
+}
+
+uint64
+sys_getschedcount(void)
+{
+  return getschedcount();
+}
+
+uint64
+sys_getsyscallcount(void)
+{
+  return getsyscallcount();
+}
