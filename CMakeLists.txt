@@ -17,12 +17,16 @@ find_package(Threads REQUIRED)
 qt_standard_project_setup()
 
 add_library(image_processing
-    src/common/image_processing.cpp
-    src/common/image_processing.h
+    app/src/common/image_processing.cpp
+    app/src/common/image_processing.h
 )
 
 target_include_directories(image_processing
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(image_processing
@@ -30,12 +34,16 @@ target_link_libraries(image_processing
 )
 
 add_library(g9_common
-    src/common/ipc_protocol.cpp
-    src/common/ipc_protocol.h
+    app/src/common/ipc_protocol.cpp
+    app/src/common/ipc_protocol.h
 )
 
 target_include_directories(g9_common
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(g9_common
@@ -43,12 +51,16 @@ target_link_libraries(g9_common
 )
 
 add_library(process_engine
-    src/modules/process/process_job_runner.cpp
-    src/modules/process/process_job_runner.h
+    module1-242802/src/modules/process/process_job_runner.cpp
+    module1-242802/src/modules/process/process_job_runner.h
 )
 
 target_include_directories(process_engine
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(process_engine
@@ -57,7 +69,7 @@ target_link_libraries(process_engine
 )
 
 qt_add_executable(image_worker
-    src/modules/process/image_worker_main.cpp
+    module1-242802/src/modules/process/image_worker_main.cpp
 )
 
 target_link_libraries(image_worker
@@ -67,9 +79,9 @@ target_link_libraries(image_worker
 )
 
 qt_add_executable(parallel_image_processor
-    src/main.cpp
-    src/gui/main_window.cpp
-    src/gui/main_window.h
+    app/src/main.cpp
+    app/src/gui/main_window.cpp
+    app/src/gui/main_window.h
 )
 
 target_link_libraries(parallel_image_processor
@@ -111,7 +123,7 @@ if(BUILD_TESTING)
     )
 
     qt_add_executable(process_engine_tests
-        tests/process_engine_tests.cpp
+        module1-242802/tests/process_engine_tests.cpp
     )
 
     target_link_libraries(process_engine_tests
@@ -130,12 +142,16 @@ endif()
 
 # ---- Module 2: Thread-Pool Engine ----
 add_library(thread_pool_engine
-    src/modules/thread_pool/thread_pool.cpp
-    src/modules/thread_pool/thread_pool.h
+    module2-242760/src/modules/thread_pool/thread_pool.cpp
+    module2-242760/src/modules/thread_pool/thread_pool.h
 )
 
 target_include_directories(thread_pool_engine
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(thread_pool_engine
@@ -144,7 +160,7 @@ target_link_libraries(thread_pool_engine
 
 if(BUILD_TESTING)
     add_executable(thread_pool_tests
-        tests/thread_pool_tests.cpp
+        module2-242760/tests/thread_pool_tests.cpp
     )
 
     target_link_libraries(thread_pool_tests
@@ -160,11 +176,15 @@ endif()
 # ---- Module 2: image jobs on the thread pool ----
 
 add_library(thread_pool_image_runner
-    src/modules/thread_pool/image_batch_runner.cpp
+    module2-242760/src/modules/thread_pool/image_batch_runner.cpp
 )
 
 target_include_directories(thread_pool_image_runner PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(thread_pool_image_runner PUBLIC
@@ -175,7 +195,7 @@ target_link_libraries(thread_pool_image_runner PUBLIC
 
 if(BUILD_TESTING)
     add_executable(thread_pool_image_tests
-        tests/thread_pool_image_tests.cpp
+        module2-242760/tests/thread_pool_image_tests.cpp
     )
 
     target_link_libraries(thread_pool_image_tests PRIVATE
@@ -191,7 +211,7 @@ endif()
 # ---- Module 2: thread pool performance benchmark ----
 
 add_executable(thread_pool_benchmark
-    benchmarks/thread_pool_benchmark.cpp
+    module2-242760/benchmarks/thread_pool_benchmark.cpp
 )
 
 target_link_libraries(thread_pool_benchmark PRIVATE
@@ -204,7 +224,7 @@ target_link_libraries(thread_pool_benchmark PRIVATE
 # ---- Module 2: metadata helper and IPC ----
 
 add_executable(metadata_worker
-    src/modules/thread_pool/metadata_worker_main.cpp
+    module2-242760/src/modules/thread_pool/metadata_worker_main.cpp
 )
 
 target_link_libraries(metadata_worker PRIVATE
@@ -213,11 +233,15 @@ target_link_libraries(metadata_worker PRIVATE
 )
 
 add_library(thread_pool_metadata
-    src/modules/thread_pool/metadata_runner.cpp
+    module2-242760/src/modules/thread_pool/metadata_runner.cpp
 )
 
 target_include_directories(thread_pool_metadata PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(thread_pool_metadata PUBLIC
@@ -226,7 +250,7 @@ target_link_libraries(thread_pool_metadata PUBLIC
 
 if(BUILD_TESTING)
     add_executable(thread_pool_ipc_tests
-        tests/thread_pool_ipc_tests.cpp
+        module2-242760/tests/thread_pool_ipc_tests.cpp
     )
 
     target_link_libraries(thread_pool_ipc_tests PRIVATE
@@ -245,16 +269,20 @@ endif()
 # ---- Module 2: signal handling ----
 
 add_library(thread_pool_signals
-    src/modules/thread_pool/signal_controller.cpp
+    module2-242760/src/modules/thread_pool/signal_controller.cpp
 )
 
 target_include_directories(thread_pool_signals PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 if(BUILD_TESTING)
     add_executable(thread_pool_signal_tests
-        tests/thread_pool_signal_tests.cpp
+        module2-242760/tests/thread_pool_signal_tests.cpp
     )
 
     target_link_libraries(thread_pool_signal_tests PRIVATE
@@ -275,8 +303,8 @@ endif()
 # ---- Module 2: Qt GUI integration ----
 
 target_sources(parallel_image_processor PRIVATE
-    src/gui/thread_pool_panel.h
-    src/gui/thread_pool_panel.cpp
+    module2-242760/src/gui/thread_pool_panel.h
+    module2-242760/src/gui/thread_pool_panel.cpp
 )
 
 target_link_libraries(parallel_image_processor PRIVATE
@@ -290,12 +318,16 @@ add_dependencies(parallel_image_processor metadata_worker)
 # ---- Module 1: Process Scheduler ----
 
 add_library(process_scheduler STATIC
-    src/modules/process/process_scheduler.cpp
-    src/modules/process/process_scheduler.h
+    module1-242802/src/modules/process/process_scheduler.cpp
+    module1-242802/src/modules/process/process_scheduler.h
 )
 
 target_include_directories(process_scheduler PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(process_scheduler PUBLIC
@@ -309,7 +341,7 @@ target_link_libraries(process_scheduler PUBLIC
 if(BUILD_TESTING)
 
     add_executable(process_scheduler_tests
-        tests/process_scheduler_tests.cpp
+        module1-242802/tests/process_scheduler_tests.cpp
     )
 
     target_link_libraries(process_scheduler_tests PRIVATE
@@ -335,12 +367,16 @@ endif()
 # ---- Module 1: Process Signal Handling ----
 
 add_library(process_signals STATIC
-    src/modules/process/process_signals.cpp
-    src/modules/process/process_signals.h
+    module1-242802/src/modules/process/process_signals.cpp
+    module1-242802/src/modules/process/process_signals.h
 )
 
 target_include_directories(process_signals PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(process_signals PUBLIC
@@ -350,7 +386,7 @@ target_link_libraries(process_signals PUBLIC
 if(BUILD_TESTING)
 
     add_executable(process_signal_tests
-        tests/process_signal_tests.cpp
+        module1-242802/tests/process_signal_tests.cpp
     )
 
     target_link_libraries(process_signal_tests PRIVATE
@@ -381,7 +417,7 @@ target_link_libraries(process_scheduler PUBLIC
 # ---- Module 1: Process Scheduler Benchmark ----
 
 add_executable(process_scheduler_benchmark
-    benchmarks/process_scheduler_benchmark.cpp
+    module1-242802/benchmarks/process_scheduler_benchmark.cpp
 )
 
 target_link_libraries(process_scheduler_benchmark PRIVATE
@@ -397,8 +433,8 @@ add_dependencies(process_scheduler_benchmark image_worker)
 # ---- Module 1: Process Engine GUI ----
 
 target_sources(parallel_image_processor PRIVATE
-    src/gui/process_panel.cpp
-    src/gui/process_panel.h
+    module1-242802/src/gui/process_panel.cpp
+    module1-242802/src/gui/process_panel.h
 )
 
 target_link_libraries(parallel_image_processor PRIVATE
@@ -417,7 +453,11 @@ add_library(buffer_allocator STATIC
 )
 
 target_include_directories(buffer_allocator PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(buffer_allocator PUBLIC
@@ -456,7 +496,11 @@ add_library(batch_pipeline STATIC
 )
 
 target_include_directories(batch_pipeline PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(batch_pipeline PUBLIC
@@ -508,7 +552,11 @@ add_library(batch_ipc_runner STATIC
 )
 
 target_include_directories(batch_ipc_runner PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(batch_ipc_runner PUBLIC
@@ -551,7 +599,11 @@ add_library(batch_signals STATIC
 )
 
 target_include_directories(batch_signals PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(batch_signals PUBLIC
@@ -650,12 +702,16 @@ add_dependencies(parallel_image_processor batch_worker)
 # ---- Group Integration: FIFO Communication ----
 
 add_library(group_fifo STATIC
-    src/modules/integration/fifo_channel.cpp
-    src/modules/integration/fifo_channel.h
+    app/src/modules/integration/fifo_channel.cpp
+    app/src/modules/integration/fifo_channel.h
 )
 
 target_include_directories(group_fifo PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(group_fifo PUBLIC
@@ -668,8 +724,8 @@ target_link_libraries(group_fifo PUBLIC
 # ---- Group Integration: Three-FIFO Ring ----
 
 target_sources(group_fifo PRIVATE
-    src/modules/integration/fifo_ring.cpp
-    src/modules/integration/fifo_ring.h
+    app/src/modules/integration/fifo_ring.cpp
+    app/src/modules/integration/fifo_ring.h
 )
 
 if(BUILD_TESTING)
@@ -699,12 +755,16 @@ endif()
 # ---- Group Integration: Actual Image Pipeline ----
 
 add_library(integrated_pipeline STATIC
-    src/modules/integration/integrated_pipeline.cpp
-    src/modules/integration/integrated_pipeline.h
+    app/src/modules/integration/integrated_pipeline.cpp
+    app/src/modules/integration/integrated_pipeline.h
 )
 
 target_include_directories(integrated_pipeline PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(integrated_pipeline PUBLIC
@@ -813,8 +873,8 @@ endif()
 # ---- Group Integration: GUI Panel ----
 
 target_sources(parallel_image_processor PRIVATE
-    src/gui/integrated_panel.cpp
-    src/gui/integrated_panel.h
+    app/src/gui/integrated_panel.cpp
+    app/src/gui/integrated_panel.h
 )
 
 target_link_libraries(parallel_image_processor PRIVATE
@@ -829,12 +889,16 @@ add_dependencies(parallel_image_processor
 # ---- Group Process Control ----
 
 add_library(group_process_control STATIC
-    src/modules/group_control/process_group.cpp
-    src/modules/group_control/process_group.h
+    extra-feature/src/modules/group_control/process_group.cpp
+    extra-feature/src/modules/group_control/process_group.h
 )
 
 target_include_directories(group_process_control PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/extra-feature/src
 )
 
 target_link_libraries(group_process_control PUBLIC
@@ -845,7 +909,7 @@ target_link_libraries(group_process_control PUBLIC
 if(BUILD_TESTING)
 
     add_executable(process_group_tests
-        tests/process_group_tests.cpp
+        extra-feature/tests/process_group_tests.cpp
     )
 
     target_link_libraries(process_group_tests PRIVATE
@@ -869,7 +933,7 @@ endif()
 if(BUILD_TESTING)
 
     add_executable(group_image_worker_tests
-        tests/group_image_worker_tests.cpp
+        extra-feature/tests/group_image_worker_tests.cpp
     )
 
     target_link_libraries(group_image_worker_tests PRIVATE
@@ -899,15 +963,15 @@ endif()
 
 
 target_sources(group_process_control PRIVATE
-    src/modules/group_control/execution_control.cpp
-    src/modules/group_control/execution_control.h
+    extra-feature/src/modules/group_control/execution_control.cpp
+    extra-feature/src/modules/group_control/execution_control.h
 )
 
 
 if(BUILD_TESTING)
 
     add_executable(execution_control_tests
-        tests/execution_control_tests.cpp
+        extra-feature/tests/execution_control_tests.cpp
     )
 
     target_link_libraries(execution_control_tests PRIVATE
@@ -968,7 +1032,7 @@ target_link_libraries(integrated_pipeline PUBLIC
 if(BUILD_TESTING)
 
     add_executable(integrated_group_tests
-        tests/integrated_group_tests.cpp
+        extra-feature/tests/integrated_group_tests.cpp
     )
 
     target_link_libraries(integrated_group_tests PRIVATE
@@ -1000,7 +1064,7 @@ endif()
 # ---- Group Control Performance Benchmark ----
 
 add_executable(group_control_benchmark
-    benchmarks/group_control_benchmark.cpp
+    extra-feature/benchmarks/group_control_benchmark.cpp
 )
 
 target_link_libraries(group_control_benchmark PRIVATE

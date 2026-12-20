@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 
-with open("results/group_control_benchmark.csv") as f:
+with open("graphs/group_control_benchmark.csv") as f:
     rows = list(csv.DictReader(f))
 
 workers = [int(r["active_workers"]) for r in rows]

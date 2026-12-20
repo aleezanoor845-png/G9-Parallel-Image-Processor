@@ -137,8 +137,8 @@ group execution control.
 
 ## Performance Evaluation
 
-Benchmark source files are provided in benchmarks/.
-Measured CSV results are provided in results/.
+Benchmark source files are provided in the individual module and extra-feature folders.
+Measured CSV results are provided in graphs/ and individual module results folders.
 Generated performance graphs are provided in graphs/.
 
 Comparisons:
@@ -161,7 +161,7 @@ Three custom system calls are implemented:
 
 Individual patches, a combined patch, test programs,
 baseline information and verification logs are
-provided in xv6/.
+provided in xv6/ and patches/.
 
 See xv6/README.md for build and execution instructions.
 
@@ -171,12 +171,19 @@ An instructor-specific revision was not supplied.
 
 ## Project Structure
 
-- src/         Application and processing engines
-- tests/       Automated tests
-- benchmarks/  Performance measurement programs
-- results/     Measured benchmark data
-- graphs/      Performance graphs
-- samples/     Sample images and processing outputs
-- docs/        Technical documentation
-- xv6/         Kernel modifications and patches
+- app/               Shared Qt application and integration
+- module1-242802/    Process Engine - Aleeza Noor
+- module2-242760/    Thread Pool - Ayesha Khan
+- module3-242679/    Batch Pipeline - Hina Naeem
+- extra-feature/     Process group execution control
+- tests/             Shared automated tests
+- demos/             Integration demonstration
+- graphs/            Shared benchmark data and graphs
+- samples/           Sample input and output images
+- docs/              Technical documentation
+- xv6/               Kernel source and verification logs
+- patches/           Individual and combined xv6 patches
+- screenshots/       Project verification evidence
+- report/            Final project report
 
+CMake is the primary application build system.

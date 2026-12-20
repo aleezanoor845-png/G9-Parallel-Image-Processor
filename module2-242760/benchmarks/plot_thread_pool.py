@@ -9,7 +9,7 @@ jobs = []
 static_times = []
 dynamic_times = []
 
-with open("results/thread_pool_benchmark.csv", "r") as file:
+with open("graphs/thread_pool_benchmark.csv", "r") as file:
     reader = csv.DictReader(file)
 
     for row in reader:

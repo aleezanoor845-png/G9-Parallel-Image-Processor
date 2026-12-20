@@ -109,7 +109,7 @@ int main(int argc, char *argv[])
         return 1;
 
     std::ofstream csv(
-        "results/group_control_benchmark.csv");
+        "graphs/group_control_benchmark.csv");
 
     if (!csv)
         return 1;

@@ -49,7 +49,7 @@ int main(int argc, char *argv[])
 
     const int repetitions = 3;
 
-    std::ofstream csv("results/thread_pool_benchmark.csv");
+    std::ofstream csv("graphs/thread_pool_benchmark.csv");
 
     if (!csv)
     {
@@ -191,7 +191,7 @@ int main(int argc, char *argv[])
     std::cout << "\nBENCHMARK COMPLETED SUCCESSFULLY\n";
 
     std::cout << "Results saved to:\n";
-    std::cout << "results/thread_pool_benchmark.csv\n";
+    std::cout << "graphs/thread_pool_benchmark.csv\n";
 
     return 0;
 }
