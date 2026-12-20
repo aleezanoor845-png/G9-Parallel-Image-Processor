@@ -448,8 +448,8 @@ add_dependencies(parallel_image_processor image_worker)
 # ---- Module 3: Reusable Buffer Allocator ----
 
 add_library(buffer_allocator STATIC
-    src/modules/batch/buffer_allocator.cpp
-    src/modules/batch/buffer_allocator.h
+    module3-242679/src/modules/batch/buffer_allocator.cpp
+    module3-242679/src/modules/batch/buffer_allocator.h
 )
 
 target_include_directories(buffer_allocator PUBLIC
@@ -467,7 +467,7 @@ target_link_libraries(buffer_allocator PUBLIC
 if(BUILD_TESTING)
 
     add_executable(buffer_allocator_tests
-        tests/buffer_allocator_tests.cpp
+        module3-242679/tests/buffer_allocator_tests.cpp
     )
 
     target_link_libraries(buffer_allocator_tests PRIVATE
@@ -491,8 +491,8 @@ endif()
 # ---- Module 3: Batch Image Pipeline ----
 
 add_library(batch_pipeline STATIC
-    src/modules/batch/batch_pipeline.cpp
-    src/modules/batch/batch_pipeline.h
+    module3-242679/src/modules/batch/batch_pipeline.cpp
+    module3-242679/src/modules/batch/batch_pipeline.h
 )
 
 target_include_directories(batch_pipeline PUBLIC
@@ -515,7 +515,7 @@ target_link_libraries(batch_pipeline PUBLIC
 if(BUILD_TESTING)
 
     add_executable(batch_pipeline_tests
-        tests/batch_pipeline_tests.cpp
+        module3-242679/tests/batch_pipeline_tests.cpp
     )
 
     target_link_libraries(batch_pipeline_tests PRIVATE
@@ -538,7 +538,7 @@ endif()
 # ---- Module 3: Batch Verification IPC ----
 
 add_executable(batch_worker
-    src/modules/batch/batch_worker_main.cpp
+    module3-242679/src/modules/batch/batch_worker_main.cpp
 )
 
 target_link_libraries(batch_worker PRIVATE
@@ -547,8 +547,8 @@ target_link_libraries(batch_worker PRIVATE
 )
 
 add_library(batch_ipc_runner STATIC
-    src/modules/batch/batch_ipc_runner.cpp
-    src/modules/batch/batch_ipc_runner.h
+    module3-242679/src/modules/batch/batch_ipc_runner.cpp
+    module3-242679/src/modules/batch/batch_ipc_runner.h
 )
 
 target_include_directories(batch_ipc_runner PUBLIC
@@ -567,7 +567,7 @@ target_link_libraries(batch_ipc_runner PUBLIC
 if(BUILD_TESTING)
 
     add_executable(batch_ipc_tests
-        tests/batch_ipc_tests.cpp
+        module3-242679/tests/batch_ipc_tests.cpp
     )
 
     target_link_libraries(batch_ipc_tests PRIVATE
@@ -594,8 +594,8 @@ endif()
 # ---- Module 3: Batch Signal Handling ----
 
 add_library(batch_signals STATIC
-    src/modules/batch/batch_signals.cpp
-    src/modules/batch/batch_signals.h
+    module3-242679/src/modules/batch/batch_signals.cpp
+    module3-242679/src/modules/batch/batch_signals.h
 )
 
 target_include_directories(batch_signals PUBLIC
@@ -613,7 +613,7 @@ target_link_libraries(batch_signals PUBLIC
 if(BUILD_TESTING)
 
     add_executable(batch_signal_tests
-        tests/batch_signal_tests.cpp
+        module3-242679/tests/batch_signal_tests.cpp
     )
 
     target_link_libraries(batch_signal_tests PRIVATE
@@ -647,7 +647,7 @@ add_dependencies(batch_pipeline batch_worker)
 if(BUILD_TESTING)
 
     add_executable(batch_integration_tests
-        tests/batch_integration_tests.cpp
+        module3-242679/tests/batch_integration_tests.cpp
     )
 
     target_link_libraries(batch_integration_tests PRIVATE
@@ -674,7 +674,7 @@ endif()
 # ---- Module 3: Buffer Allocation Benchmark ----
 
 add_executable(buffer_allocator_benchmark
-    benchmarks/buffer_allocator_benchmark.cpp
+    module3-242679/benchmarks/buffer_allocator_benchmark.cpp
 )
 
 target_link_libraries(buffer_allocator_benchmark PRIVATE
@@ -686,8 +686,8 @@ target_link_libraries(buffer_allocator_benchmark PRIVATE
 # ---- Module 3: Batch Pipeline GUI ----
 
 target_sources(parallel_image_processor PRIVATE
-    src/gui/batch_panel.cpp
-    src/gui/batch_panel.h
+    module3-242679/src/gui/batch_panel.cpp
+    module3-242679/src/gui/batch_panel.h
 )
 
 target_link_libraries(parallel_image_processor PRIVATE
@@ -1080,3 +1080,11 @@ add_dependencies(group_control_benchmark
     image_worker
 )
 
+
+# GUI header paths for the reorganized repository
+target_include_directories(parallel_image_processor PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/gui
+    ${CMAKE_CURRENT_SOURCE_DIR}/module1-242802/src/gui
+    ${CMAKE_CURRENT_SOURCE_DIR}/module2-242760/src/gui
+    ${CMAKE_CURRENT_SOURCE_DIR}/module3-242679/src/gui
+)

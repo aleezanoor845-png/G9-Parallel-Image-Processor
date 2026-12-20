@@ -3,8 +3,8 @@
 #include <QApplication>
 #include "modules/thread_pool/signal_controller.h"
 
-#include "batch_panel.h"
-#include "process_panel.h"
+#include "gui/batch_panel.h"
+#include "gui/process_panel.h"
 #include "gui/thread_pool_panel.h"
 #include "main_window.h"
 
